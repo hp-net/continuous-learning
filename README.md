@@ -49,6 +49,12 @@ Only store evidence-backed, actionable lessons that will change future behavior.
 
 ### Personal preferences
 
+**Personal setup (optional).** Ask the agent:
+
+> Use @continuous-learning-setup to configure my personal preferences. Initialize my private profile from the template, keep it outside project repositories, and configure the active agent to use it only in the authorized context. Ask before changing or sharing any existing preferences.
+
+For work-specific preferences, request a separate work profile instead. To update a profile later, ask the agent to propose a change based on your explicit feedback and approve the edit separately. Standard global skill setup does not require either profile.
+
 Start from [PREFERENCES.md](templates/PREFERENCES.md). Save your own profile outside shared repos (for example `~/.config/continuous-learning/personal/PREFERENCES.md` and `~/.config/continuous-learning/work/PREFERENCES.md`). Select it explicitly in the authorized agent environment. Never publish filled preferences in a project, skill or PR. Project facts and practices stay in that project.
 
 ### Private and work
