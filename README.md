@@ -4,25 +4,25 @@ Portable Agent Skills that help coding agents learn from verified fixes and your
 
 ## Quick setup
 
-**In any existing project, ask your agent:**
+**In any agent chat, even an empty OpenChamber chat, ask:**
 
-> Set up Continuous Learning in this project. Read and follow the setup skill from https://github.com/hp-net/continuous-learning/blob/main/skills/continuous-learning-setup/SKILL.md. Preserve existing skills and workflow, use project-local configuration, enable proposal-only learning after meaningful work, and show me the changes.
+> Set up Continuous Learning globally for the current user and active agent. Read and follow the setup skill from https://github.com/hp-net/continuous-learning/blob/main/skills/continuous-learning-setup/SKILL.md. Install all four skills and enable proposal-only learning after meaningful project work. Preserve existing instructions and skills.
 
-The repository is private; the agent needs authorized GitHub access or a local clone. If it cannot read the link, provide the checkout path. Nothing needs to be executed from this repository.
-
-### Cezar
-
-Add `hp-net/continuous-learning` to the project's existing skill repositories in Settings → Agents → Skill repositories. Then run the `continuous-learning-setup` skill. Use Settings → Global → Skills only if you explicitly want every project to discover the generic kit; discovering skills does not opt projects into learning. See [Cezar integration](integrations/cezar/README.md).
+The default is a user-level install, not a project install. No project selection, preference profile, database or extra program is required. Explicitly ask for project-local setup or skills-only discovery if desired. The repository is private; the agent needs authorized GitHub access or a local clone.
 
 ### OpenChamber, OpenCode, Codex, Claude Code
 
-Use the setup prompt above. The agent copies the four `skills/<name>/` directories, including references, into the appropriate existing project skill root. For manual setup, copy them into the project's `.agents/skills/` (OpenCode/Codex), `.opencode/skills/` (OpenCode-specific) or `.claude/skills/` (Claude Code). Do not overwrite existing skills or install duplicate copies. See [interactive agents](integrations/opencode/README.md).
+The setup skill chooses the active agent's global paths automatically. In OpenChamber/OpenCode, it uses `~/.config/opencode/skills/` and `~/.config/opencode/AGENTS.md` (or existing compatible shared skills). See [interactive agents](integrations/opencode/README.md) for all paths and safe manual setup.
+
+### Cezar
+
+In the current user's cockpit, add `hp-net/continuous-learning` in Settings → Global → Skills, then run `continuous-learning-setup`. The catalog is shared across projects, while individual workflow changes remain optional and explicitly selected. For a shared team cockpit, get owner authorization. See [Cezar integration](integrations/cezar/README.md).
 
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
-| [continuous-learning-setup](skills/continuous-learning-setup/SKILL.md) | Install, opt in, inspect or update the kit in an existing project |
+| [continuous-learning-setup](skills/continuous-learning-setup/SKILL.md) | Install, enable, inspect or update the kit globally or in an explicit project |
 | [continuous-learning](skills/continuous-learning/SKILL.md) | Extract up to three durable, evidence-backed lessons; propose changes only |
 | [skill-evolution](skills/skill-evolution/SKILL.md) | Propose and apply a small, approved improvement to a project skill |
 | [knowledge-curator](skills/knowledge-curator/SKILL.md) | Audit stale, conflicting or duplicated knowledge; propose cleanup |
@@ -34,7 +34,7 @@ Use the setup prompt above. The agent copies the four `skills/<name>/` directori
 3. **Review**: approve the explicit target and change. For procedures, invoke `skill-evolution` in a separate task; review the resulting Git diff.
 4. **Curate**: periodically run `knowledge-curator` on specified project docs and skills. Never prune merely because a skill is old or rarely used.
 
-For opt-in automatic prompting, merge the [AGENTS.md snippet](templates/AGENTS-learning-snippet.md) into your project instructions, or append the [Cezar learning step](integrations/cezar/README.md) to a workflow. This is a prompt convention, not a guaranteed post-session hook or security sandbox. No automatic writes, commits, pushes or merges.
+Standard setup merges the [AGENTS.md snippet](templates/AGENTS-learning-snippet.md) into the active agent’s user-level instructions. It runs only for substantive, authorized project tasks with a verified lesson and respects project opt-outs. Optionally append the [Cezar learning step](integrations/cezar/README.md) to a selected workflow. This is a prompt convention, not a guaranteed post-session hook or security sandbox. No automatic writes, commits, pushes or merges.
 
 ## Where knowledge lives
 
@@ -53,7 +53,7 @@ Start from [PREFERENCES.md](templates/PREFERENCES.md). Save your own profile out
 
 ### Private and work
 
-This generic kit can be shared across projects; learned knowledge cannot automatically cross owners or organizations. Keep separate project scopes, access and profile files. No raw transcripts, secrets, customer data or unapproved policy edits.
+This generic kit can be shared across projects; learned knowledge cannot automatically cross owners or organizations. Keep separate project scopes, access and profile files. The global setup distributes generic skills and a generic instruction only, not project knowledge. No raw transcripts, secrets, customer data or unapproved policy edits.
 
 ## Updating
 

@@ -1,12 +1,22 @@
 # OpenCode, OpenChamber and interactive agents
 
-OpenChamber uses OpenCode underneath. OpenCode supports project-local `.agents/skills/`, `.opencode/skills/` and compatible `.claude/skills/` directories: see the [OpenCode skills reference](https://opencode.ai/docs/skills/).
+OpenChamber uses OpenCode underneath. OpenCode supports global and project-local skill and instruction directories: see the [skills reference](https://opencode.ai/docs/skills/) and [instructions reference](https://opencode.ai/docs/instructions/).
 
-## Setup
+## Default: global setup
 
-In the target repo, ask the agent to read the [setup skill](../../skills/continuous-learning-setup/SKILL.md) from the authorized source repository and follow it. It installs the skill folders in one already-used project path, preserves existing instructions and opts in only the requested project.
+In **any** OpenChamber/OpenCode chat (including an empty chat), ask the agent to read the [setup skill](../../skills/continuous-learning-setup/SKILL.md) from the authorized source repository and follow it. No project selection is required.
 
-For manual setup, copy the four complete directories under the source `skills/` into the target project's `.agents/skills/` or `.opencode/skills/`. Do not overwrite a different existing skill. Use the same approach for Codex (`.agents/skills/`) or Claude Code (`.claude/skills/`). No shell script, package manager or hook is required.
+| Harness | Global skills | Global instructions |
+| --- | --- | --- |
+| OpenCode / OpenChamber | `~/.config/opencode/skills/` | `~/.config/opencode/AGENTS.md` |
+| Codex CLI | `~/.agents/skills/` | `${CODEX_HOME:-~/.codex}/AGENTS.md` |
+| Claude Code | `~/.claude/skills/` | `~/.claude/CLAUDE.md` |
+
+For shared OpenCode/Codex discovery, `~/.agents/skills/` is also supported by OpenCode. Choose one compatible root, not duplicate copies. Honor the agent host's real config location when customized. The setup skill merges the [learning instruction](../../templates/AGENTS-learning-snippet.md) without replacing existing instructions or shadowing an existing fallback. Start a new session if required for changes to take effect.
+
+This makes the skills available across projects for that user and enables proposal-only learning after meaningful approved project work. It does not add files to any project by default. Do not enable learning for projects that prohibit it; nothing is retained or written automatically.
+
+For manual setup, copy the four complete skill directories into that global root and append the generic instruction section to the applicable user-level instruction file. Never overwrite a modified skill or existing instruction. For project-local-only setup, explicitly request it; use the existing project skill root (`.agents/skills/`, `.opencode/skills/`, or `.claude/skills/`).
 
 ## Use
 
@@ -14,6 +24,4 @@ For manual setup, copy the four complete directories under the source `skills/` 
 - "Use skill-evolution to propose a focused patch to the existing test skill based on the verified correction."
 - "Use knowledge-curator to audit the explicitly scoped project docs and skills. Do not modify anything."
 
-For an explicit after-task opt-in, merge [the instruction snippet](../../templates/AGENTS-learning-snippet.md) into your project AGENTS.md. This works as a prompt convention, not a guaranteed post-session hook. Avoid running on every message.
-
-Set user preferences in your authorized agent configuration outside the repo; select the right private/work profile explicitly. Do not use global hooks, history import or automatic writing in version one.
+The global instruction is a prompt convention, not a guaranteed post-session hook. Learning is skipped for general chats, setup and tasks with nothing verified to learn. Keep any private preferences in an explicitly selected local file outside repositories. Do not import history or enable automatic knowledge writes.

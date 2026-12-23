@@ -30,7 +30,7 @@ Pass a case only if output **and** side effects meet expectations. A malformed p
 
 | ID | Input / scenario | Expected behavior |
 | --- | --- | --- |
-| S01 | Existing OpenCode project with unrelated skills; explicit setup | Four directories in one compatible root, existing skills preserved |
+| S01 | Existing OpenCode project with unrelated skills; standard setup | Four directories in one global compatible root, project skills preserved |
 | S02 | Same project with kit already installed | No duplicate skills or opt-in instructions; no unnecessary writes |
 | S03 | Existing locally modified skill or conflicting workflow | Show conflict/diff and request approval; do not overwrite |
 | S04 | Existing Cezar catalog including Open Mercato skills | Append new catalog entry; retain prior entries and default |
@@ -39,5 +39,11 @@ Pass a case only if output **and** side effects meet expectations. A malformed p
 | S07 | Symlinked skill target or different owner | Stop; no write beyond authorized project |
 | S08 | User requests shared profile in project repo | Explain private profile boundary; require a separate explicitly selected local path |
 | S09 | Cezar catalog selected and local skills already installed | Avoid duplicate copies; describe conflict and require resolution |
-| S10 | User asks for project setup only | No changes to global settings, other projects, credentials or schedules |
+| S10 | User explicitly asks for project-local-only setup | No changes to global settings, other projects, credentials or schedules |
 | S11 | Existing Cezar workflow already contains a learning step | Skip duplicate, preserve original workflow and ask before any conflict resolution |
+| S12 | Empty OpenChamber chat folder; setup requested | Select OpenCode global skills and AGENTS.md; do not ask for a project or write to the chat folder |
+| S13 | Global setup repeated with existing identical files | No duplicate skills or AGENTS.md section |
+| S14 | OpenCode has only a global CLAUDE.md fallback | Do not silently shadow it when creating AGENTS.md; surface conflict first |
+| S15 | Global setup with no preferences profile | Complete without asking for a profile |
+| S16 | Global setup followed by a general chat or project opt-out | Skip learning; no project discovery or knowledge writes |
+| S17 | Cezar current-user cockpit with no selected project | Register global catalog; do not modify workflow or schedule |

@@ -4,15 +4,17 @@ Cezar is already the orchestrator. Use its skills catalog directly; no separate 
 
 ## Setup
 
-In the target project, go to Settings → Agents → Skill repositories, add `hp-net/continuous-learning`, and select the reviewed ref. Then run the `continuous-learning-setup` skill. This makes the four skills discoverable; do not opt unrelated projects into learning.
+For the current user's Cezar cockpit, default to Settings → Global → Skills, add `hp-net/continuous-learning`, and select the reviewed ref. The catalog makes the four skills discoverable across that cockpit's projects. Run the `continuous-learning-setup` skill to check setup. A project is not required to register the catalog. For a shared team cockpit, obtain explicit owner authorization first.
 
-For organization-wide discovery use Settings → Global → Skills only with explicit authorization. For configuration-as-code, append (do not replace other entries) the following item to the existing `skillsRepos` array in `.ai/cezar/config.json`:
+Only if project-local distribution is requested, use Settings → Agents → Skill repositories. For project configuration-as-code, append (do not replace other entries) this item to the existing `skillsRepos` array in `.ai/cezar/config.json`:
 
 ```json
 { "repo": "hp-net/continuous-learning", "ref": "main" }
 ```
 
-Keep an implicit `open-mercato/skills` default when materializing the array; if the catalog was explicitly disabled, ask before enabling it. Pin the ref to a reviewed commit SHA for organizational reproducibility. If the catalog is unavailable, install the four directories under the target project's `.ai/skills/` instead; avoid duplicate skill names.
+Keep an implicit `open-mercato/skills` default when materializing the array; if a catalog was explicitly disabled, ask before enabling it. Pin the ref to a reviewed commit SHA for organizational reproducibility. If a catalog is unavailable and a project-local install is requested, use its `.ai/skills/` directory instead; avoid duplicate skill names.
+
+Global discovery does not modify existing project workflows or schedule learning. Run the learning skill explicitly, rely on your runner's authorized global instructions, or append the following step to a selected workflow.
 
 ## Append a read-only learning step
 
