@@ -1,0 +1,11 @@
+name: knowledge-review
+description: Audit authorized project documentation and skills without changing them
+steps:
+  - id: curate
+    name: Audit knowledge scope
+    skill: knowledge-curator
+    prompt: |
+      Audit only the authorized paths identified in this brief: {{task}}
+      If the scope is not explicit, ask for it before inspecting anything.
+      Return a maintenance plan or KNOWLEDGE_HEALTHY.
+      Do not change, delete, archive, publish, or synchronize files.
