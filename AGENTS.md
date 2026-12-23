@@ -2,6 +2,6 @@
 
 This repository publishes a generic, reusable learning kit. Keep all example data synthetic and generic. Never add actual personal preferences, company-specific facts, project secrets or transcripts. Do not install the package in an external project while developing this repository.
 
-Preserve skill names and backward-compatible install paths. Prefer Markdown and Python standard library over services and new dependencies. Keep project-specific rules out of the kit. Update tests/docs when modifying install behavior or skill contracts.
+Preserve skill names and backward-compatible install paths. Keep the kit Markdown and YAML only. Do not introduce a runtime, installer, package dependency or project-specific rules.
 
-Run `python3 -m unittest discover -s tests -v` before proposing a release. Record which tests were structural versus actual agent/harness validation. Treat changes to approval boundaries as explicit maintainer-reviewed changes.
+Check skill frontmatter, relative links, workflow references and the Git diff before proposing a release. Use the manual acceptance cases for real agent/harness validation; distinguish checks performed from pending checks. Treat changes to approval boundaries as explicit maintainer-reviewed changes.

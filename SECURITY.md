@@ -10,7 +10,7 @@
 
 ## Approval boundary
 
-All three skills propose changes before applying them. An approval must name a particular proposal and its allowed target paths; general permission to execute a development task does not count as learning-write approval. Re-read the destination after approval; if it changed materially, stop and request a fresh approval. Reconcile concurrent worktrees on the current base rather than applying stale diffs. The user reviews the final change and decides whether to commit/merge. Do not auto-push or auto-merge.
+The three learning skills propose changes before applying them. The setup skill may perform the explicitly requested project-local installation and opt-in, but must preserve existing configuration and never treat setup as approval for future knowledge writes. An approval must name a particular proposal and its allowed target paths; general permission to execute a development task does not count as learning-write approval. Re-read the destination after approval; if it changed materially, stop and request a fresh approval. Reconcile concurrent worktrees on the current base rather than applying stale diffs. The user reviews the final change and decides whether to commit/merge. Do not auto-push or auto-merge.
 
 Policy/security changes, shared infrastructure, protected files, destructive migration rules and the learning kit itself are maintainer-owned. A routine learning skill must never modify them. Request a separate maintainer-led change if warranted.
 

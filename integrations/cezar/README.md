@@ -1,6 +1,18 @@
 # Cezar
 
-Cezar is already the orchestrator. Install the three skills in the project's `.ai/skills/` or configured skill repository and select them in its workflows. See the [Cezar reference](https://github.com/open-mercato/cezar/blob/main/docs/reference.md).
+Cezar is already the orchestrator. Use its skills catalog directly; no separate installer is needed. See the [Cezar reference](https://github.com/open-mercato/cezar/blob/main/docs/reference.md).
+
+## Setup
+
+In the target project, go to Settings → Agents → Skill repositories, add `hp-net/continuous-learning`, and select the reviewed ref. Then run the `continuous-learning-setup` skill. This makes the four skills discoverable; do not opt unrelated projects into learning.
+
+For organization-wide discovery use Settings → Global → Skills only with explicit authorization. For configuration-as-code, append (do not replace other entries) the following item to the existing `skillsRepos` array in `.ai/cezar/config.json`:
+
+```json
+{ "repo": "hp-net/continuous-learning", "ref": "main" }
+```
+
+Keep an implicit `open-mercato/skills` default when materializing the array; if the catalog was explicitly disabled, ask before enabling it. Pin the ref to a reviewed commit SHA for organizational reproducibility. If the catalog is unavailable, install the four directories under the target project's `.ai/skills/` instead; avoid duplicate skill names.
 
 ## Append a read-only learning step
 

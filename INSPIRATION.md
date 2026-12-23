@@ -16,4 +16,4 @@ Integration references:
 - [OpenCode skills](https://opencode.ai/docs/skills/): project/global directories and on-demand selection.
 - [Agent Skills format](https://agentskills.io/specification): portable Markdown with name and description in frontmatter.
 
-Our main decisions: Markdown-only knowledge, no automatic capture, reuse existing project knowledge destinations, no runtime dependency, explicit owner approval, private/work separation, measurable outcome before promotion.
+Our main decisions: Markdown-only knowledge, no automatic capture, reuse existing project knowledge destinations, no runtime or installer dependency, explicit owner approval, private/work separation, measurable outcome before promotion.
