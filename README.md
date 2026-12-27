@@ -35,7 +35,7 @@ In the current user's cockpit, add `hp-net/continuous-learning` in Settings → 
 4. **Check the outcome.** On request, compare first attempts on similar tasks before and after the change. See the [worked example](examples/evaluation.md).
 5. **Curate**: periodically run `knowledge-curator` on specified project docs and skills. Never prune merely because a skill is old or rarely used.
 
-Standard setup merges the [AGENTS.md snippet](templates/AGENTS-learning-snippet.md) into the active agent’s user-level instructions. It runs only for substantive, authorized project tasks with a verified lesson and respects project opt-outs. Optionally append the [Cezar learning step](integrations/cezar/README.md) to a selected workflow. This is a prompt convention, not a guaranteed post-session hook or security sandbox. No automatic writes, commits, pushes or merges.
+Standard setup merges the [AGENTS.md snippet](templates/AGENTS-learning-snippet.md) into the active agent’s user-level instructions. It applies to substantive, authorized project tasks and respects opt-outs. An explicit standing preference can trigger a private review flag even when there is no project lesson. Optionally append the [Cezar learning step](integrations/cezar/README.md) to a selected workflow. These instructions rely on the agent following them. No automatic writes, commits, pushes or merges.
 
 ## Where knowledge lives
 
@@ -54,7 +54,17 @@ The [profile template](templates/PREFERENCES.md) starts empty. In a private chat
 
 > Use @continuous-learning-setup to initialize my personal profile at `~/.config/continuous-learning/personal/PREFERENCES.md`. Interview me briefly about how I want to work. Show me the proposed changes before saving any answers.
 
-The optional [interview](skills/continuous-learning-setup/references/preferences.md) covers up to five questions, one at a time. Skip any of them. Only an explicit ongoing choice belongs in the profile. Review the exact file and diff before approving a separate edit. You can also ask to correct or forget one preference without repeating setup.
+The optional [interview](skills/continuous-learning-setup/references/preferences.md) asks up to five questions, one at a time. Each answer guides the next question. Skip a topic or stop at any point. Review up to three changes at once and approve the exact file and diff in a separate turn. You can also ask to correct or forget one preference without repeating setup.
+
+During a private project task, if you correct the same aspect of the agent's working style on two different items, the agent may ask once whether to carry that choice forward. It uses only this task, with no background tracking or profile lookup. Say “skip memory suggestions” to opt out. Shared or unattended runs never ask and may report only a generic flag for an explicit standing choice.
+
+### What does the agent remember?
+
+> In this private chat, use @continuous-learning-setup to show what you remember about me from my whole personal profile at `~/.config/continuous-learning/personal/PREFERENCES.md`. Include the source and date of each confirmed choice. Leave the file unchanged.
+
+The inventory separates confirmed choices, [old template examples](skills/continuous-learning-setup/references/legacy.md) and unverified entries. Each confirmed bullet ends with a marker such as `[source=interview confirmed=2025-03-12]`. The source describes how you chose the rule and the date records when you affirmed it for future tasks. No chat history is stored in the profile. You can limit the inventory to a named section.
+
+### Using and reviewing a profile
 
 For work, select a separate file such as `~/.config/continuous-learning/work/PREFERENCES.md`. Select the file per private task or in trusted user instructions specific to that environment. For example, “Compare these drafts using my communication preferences in `~/.config/continuous-learning/work/PREFERENCES.md`.” Generic questions skip the profile. Your current request takes precedence.
 
@@ -66,7 +76,7 @@ For occasional maintenance, ask in private whenever useful. Reviews never run on
 
 > Use @continuous-learning-setup to audit only the Communication section of my personal profile at `~/.config/continuous-learning/personal/PREFERENCES.md`. Flag duplicate, conflicting or outdated choices. Leave the file unchanged.
 
-A review covers only the requested section or explicitly selected whole profile. It returns up to three findings. Ask for a separate cleanup diff if needed. Old entries can still be valid.
+An audit covers only the requested section or explicitly selected whole profile. It returns up to three findings. Ask for a separate cleanup diff if needed. Old entries can still be valid.
 
 ### Moving from Personal Memory
 
@@ -84,7 +94,7 @@ This generic kit can be shared across projects; learned knowledge cannot automat
 
 Run the setup skill again using the desired reviewed source revision. It inventories existing files, skips identical copies and proposes a diff before changing a customized skill. For a Cezar catalog use its native update/ref mechanism. Prefer pinned revisions for organizational use.
 
-Upgrades leave profiles untouched. If you copied an earlier prefilled template, review its example bullets before using it as your own profile.
+Upgrades leave profiles untouched. Ordinary personalization skips **all unmarked entries**, including custom choices from earlier versions. Ask for a private inventory, select the choices you still want and review the proposed markers before approving the edit. The agent never confirms old entries in bulk.
 
 ## Evaluation and sources
 

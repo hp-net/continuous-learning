@@ -1,13 +1,13 @@
 ---
 name: continuous-learning-setup
-description: Install, update, or inspect Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Default to the current user's global setup unless project-local setup is requested. Also use for explicit private preference interviews, audits, additions, corrections, imports and removals. Load the private workflow before opening any profile.
+description: Install, update or inspect Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Also use for private onboarding, questions about what is remembered and why, preference reviews, corrections, imports and removals. Load the private workflow before opening any profile.
 ---
 
 # Set up Continuous Learning
 
 Use the existing agent and Markdown skills. No additional runtime, scripts, package manager, MCP server, hooks, database, or project is required.
 
-For a **profile-only request**, first read [private preferences](references/preferences.md) in a separate call. Never batch the profile read with instructions. Follow only that workflow, without directory listings, Git checks, repository discovery or installation. A transfer preview must show the exact proposed diff and destination privately. For a combined request, complete setup first and handle preferences separately.
+For a **profile-only request**, first read [private preferences](references/preferences.md) in a separate call. Never batch the profile read with instructions. Follow only that workflow, without directory listings, Git checks, repository discovery or installation. “What do you know about me?” calls for a read-only inventory. A transfer preview must show the exact proposed diff and destination privately. For a combined request, complete setup first and handle preferences separately.
 
 ## 1. Defaults: no setup interview
 
@@ -45,7 +45,7 @@ If the user explicitly requests project-local setup, use the existing project sk
 
 For standard setup, merge the source `templates/AGENTS-learning-snippet.md` into the effective instruction file above. Append only the generic section if it is absent; preserve all existing content, including overrides and any fallback guidance. If the user requested skills only, skip this step. If an existing Continuous Learning block differs, propose a patch rather than duplicating or overwriting it.
 
-The global instruction is a default for substantive, authorized project work. It skips empty chats, general questions, tasks with no verified lesson, and projects that opt out or prohibit learning. It never authorizes cross-project collection, project edits, or personal memory writes. It does not configure a new Cezar automation. For a selected Cezar workflow, use `integrations/cezar/` to append one proposal-only learning step without altering existing workflow steps, runner/security settings or schedule.
+The global instruction is a default for substantive, authorized project work. It skips empty chats, general questions and projects that opt out or prohibit learning. A standing preference can warrant private review even without a project lesson. The instruction never authorizes cross-project collection, project edits or personal memory writes. It does not configure a new Cezar automation. For a selected Cezar workflow, use `integrations/cezar/` to append one proposal-only learning step without altering existing workflow steps, runner/security settings or schedule.
 
 Standard setup and upgrades leave profiles alone. Never search for previous memory systems, migrate records or start an interview as a side effect of installation.
 

@@ -24,4 +24,4 @@ For manual setup, copy the four complete skill directories into that global root
 - "Use skill-evolution to propose a focused patch to the existing test skill based on the verified correction."
 - "Use knowledge-curator to audit the explicitly scoped project docs and skills. Do not modify anything."
 
-The global instruction is a prompt convention, not a guaranteed post-session hook. Learning is skipped for general chats, setup and tasks with nothing verified to learn. Keep any private preferences in an explicitly selected local file outside repositories. Do not import history or enable automatic knowledge writes.
+The global instruction relies on the agent following it. Learning skips general chats and setup. In a private project task, the agent may ask once about a standing choice or repeated style correction. Keep any private preferences in an explicitly selected local file outside repositories. Do not import history or enable automatic knowledge writes.
