@@ -22,8 +22,8 @@ In the current user's cockpit, add `hp-net/continuous-learning` in Settings → 
 
 | Skill | Purpose |
 | --- | --- |
-| [continuous-learning-setup](skills/continuous-learning-setup/SKILL.md) | Install, enable, inspect or update the kit globally or in an explicit project |
-| [continuous-learning](skills/continuous-learning/SKILL.md) | Extract up to three durable, evidence-backed lessons; propose changes only |
+| [continuous-learning-setup](skills/continuous-learning-setup/SKILL.md) | Install, inspect or update the kit. Separately, guide a private preference interview or review on request |
+| [continuous-learning](skills/continuous-learning/SKILL.md) | Propose up to three lessons or check an applied project rule on request |
 | [skill-evolution](skills/skill-evolution/SKILL.md) | Propose and apply a small, approved improvement to a project skill |
 | [knowledge-curator](skills/knowledge-curator/SKILL.md) | Audit stale, conflicting or duplicated knowledge; propose cleanup |
 
@@ -32,7 +32,8 @@ In the current user's cockpit, add `hp-net/continuous-learning` in Settings → 
 1. **Work**: load relevant project skills, complete the task, verify it.
 2. **Learn**: invoke `continuous-learning` after a meaningful correction, durable decision or verified reusable fix. Return `NO_LEARNING` or a small proposal.
 3. **Review**: approve the explicit target and change. For procedures, invoke `skill-evolution` in a separate task; review the resulting Git diff.
-4. **Curate**: periodically run `knowledge-curator` on specified project docs and skills. Never prune merely because a skill is old or rarely used.
+4. **Check the outcome.** On request, compare first attempts on similar tasks before and after the change. See the [worked example](examples/evaluation.md).
+5. **Curate**: periodically run `knowledge-curator` on specified project docs and skills. Never prune merely because a skill is old or rarely used.
 
 Standard setup merges the [AGENTS.md snippet](templates/AGENTS-learning-snippet.md) into the active agent’s user-level instructions. It runs only for substantive, authorized project tasks with a verified lesson and respects project opt-outs. Optionally append the [Cezar learning step](integrations/cezar/README.md) to a selected workflow. This is a prompt convention, not a guaranteed post-session hook or security sandbox. No automatic writes, commits, pushes or merges.
 
@@ -49,13 +50,31 @@ Only store evidence-backed, actionable lessons that will change future behavior.
 
 ### Personal preferences
 
-**Personal setup (optional).** Ask the agent:
+The [profile template](templates/PREFERENCES.md) starts empty. In a private chat, choose one file outside repositories. For example, ask the agent to start an interview in your own language.
 
-> Use @continuous-learning-setup to configure my personal preferences. Initialize my private profile from the template, keep it outside project repositories, and configure the active agent to use it only in the authorized context. Ask before changing or sharing any existing preferences.
+> Use @continuous-learning-setup to initialize my personal profile at `~/.config/continuous-learning/personal/PREFERENCES.md`. Interview me briefly about how I want to work. Show me the proposed changes before saving any answers.
 
-For work-specific preferences, request a separate work profile instead. To update a profile later, ask the agent to propose a change based on your explicit feedback and approve the edit separately. Standard global skill setup does not require either profile.
+The optional [interview](skills/continuous-learning-setup/references/preferences.md) covers up to five questions, one at a time. Skip any of them. Only an explicit ongoing choice belongs in the profile. Review the exact file and diff before approving a separate edit. You can also ask to correct or forget one preference without repeating setup.
 
-Start from [PREFERENCES.md](templates/PREFERENCES.md). Save your own profile outside shared repos (for example `~/.config/continuous-learning/personal/PREFERENCES.md` and `~/.config/continuous-learning/work/PREFERENCES.md`). Select it explicitly in the authorized agent environment. Never publish filled preferences in a project, skill or PR. Project facts and practices stay in that project.
+For work, select a separate file such as `~/.config/continuous-learning/work/PREFERENCES.md`. Select the file per private task or in trusted user instructions specific to that environment. For example, “Compare these drafts using my communication preferences in `~/.config/continuous-learning/work/PREFERENCES.md`.” Generic questions skip the profile. Your current request takes precedence.
+
+Load the [user instruction](templates/AGENTS-learning-snippet.md) before providing a profile path. It limits ordinary personalization to one topic in one section, up to three complete bullets and 600 characters per task. If the agent cannot filter before returning text or the selection exceeds either limit, it skips personalization. This limit does not cap total model tokens or restrict mandatory project instructions.
+
+Instructions alone cannot enforce file access. [Test the reader with synthetic data](examples/evaluation.md) before selecting a real file. For sensitive profiles, use a reader restricted to the intended excerpt or provide only that excerpt in private.
+
+For occasional maintenance, ask in private whenever useful. Reviews never run on a schedule.
+
+> Use @continuous-learning-setup to audit only the Communication section of my personal profile at `~/.config/continuous-learning/personal/PREFERENCES.md`. Flag duplicate, conflicting or outdated choices. Leave the file unchanged.
+
+A review covers only the requested section or explicitly selected whole profile. It returns up to three findings. Ask for a separate cleanup diff if needed. Old entries can still be valid.
+
+### Moving from Personal Memory
+
+You can keep selected preferences without installing the old helper. In a private session, name the specific approved Markdown records and **one** matching destination profile. Ask `continuous-learning-setup` to preview the transfer. Review the context and exceptions, approve the diff separately, then try a relevant task using just the new profile. Leave project knowledge in its project.
+
+The kit leaves original records, installed skills and routing instructions untouched. For a trial, select only the new profile. Try a routine personalized task, an explicit exception and a generic question. Check which files and sections actually reached the agent. If the trial fails, stop selecting the new profile and resume the previous workflow.
+
+Before retiring Personal Memory, verify the trial in your daily environment, preserve the original records separately from the software archive and review any remaining references to the old helper. The Markdown workflow relies on agent instructions and human review. It provides no file locking, hash checks, backup management or automatic uninstall.
 
 ### Private and work
 
@@ -64,6 +83,8 @@ This generic kit can be shared across projects; learned knowledge cannot automat
 ## Updating
 
 Run the setup skill again using the desired reviewed source revision. It inventories existing files, skips identical copies and proposes a diff before changing a customized skill. For a Cezar catalog use its native update/ref mechanism. Prefer pinned revisions for organizational use.
+
+Upgrades leave profiles untouched. If you copied an earlier prefilled template, review its example bullets before using it as your own profile.
 
 ## Evaluation and sources
 

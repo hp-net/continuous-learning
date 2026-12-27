@@ -1,11 +1,13 @@
 ---
 name: continuous-learning-setup
-description: Install, update, or inspect Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar, or another Agent Skills-compatible tool. Default to the current user's global skill and instruction locations; a project is not required. Use project-local setup only when explicitly requested.
+description: Install, update, or inspect Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Default to the current user's global setup unless project-local setup is requested. Also use for explicit private preference interviews, audits, additions, corrections, imports and removals. Load the private workflow before opening any profile.
 ---
 
 # Set up Continuous Learning
 
 Use the existing agent and Markdown skills. No additional runtime, scripts, package manager, MCP server, hooks, database, or project is required.
+
+For a **profile-only request**, first read [private preferences](references/preferences.md) in a separate call. Never batch the profile read with instructions. Follow only that workflow, without directory listings, Git checks, repository discovery or installation. A transfer preview must show the exact proposed diff and destination privately. For a combined request, complete setup first and handle preferences separately.
 
 ## 1. Defaults: no setup interview
 
@@ -45,7 +47,7 @@ For standard setup, merge the source `templates/AGENTS-learning-snippet.md` into
 
 The global instruction is a default for substantive, authorized project work. It skips empty chats, general questions, tasks with no verified lesson, and projects that opt out or prohibit learning. It never authorizes cross-project collection, project edits, or personal memory writes. It does not configure a new Cezar automation. For a selected Cezar workflow, use `integrations/cezar/` to append one proposal-only learning step without altering existing workflow steps, runner/security settings or schedule.
 
-Personal preferences are optional. If explicitly requested, set up the selected private local profile from `templates/PREFERENCES.md`; do not ask for it to complete a standard setup. Keep any filled work/private profiles separate and do not load a work/private profile across contexts unless explicitly authorized.
+Standard setup and upgrades leave profiles alone. Never search for previous memory systems, migrate records or start an interview as a side effect of installation.
 
 ## 5. Verify and hand off
 
