@@ -1,13 +1,14 @@
 ---
 name: continuous-learning-setup
-description: Configure, inspect, install or update Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Connect or disconnect a private preference profile for future sessions. Also use for private onboarding, memory questions, reviews, corrections, imports and removals. Load the private workflow before opening any profile.
+description: Configure, inspect, install or update Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Check whether an agent is configured to use preferences, or connect or disconnect a private profile. Also use for private onboarding, memory questions, reviews, corrections, imports and removals. Load the private workflow before opening any profile.
 ---
 
 # Set up Continuous Learning
 
 Configure existing skills first. Use the skills.sh CLI for managed distribution or a manual copy for standalone Markdown setup. Inspection alone never authorizes installation, updates or config changes.
 
-- **Connect or disconnect a profile.** Follow [connect a private profile](references/connect.md) without opening the profile. Skip generic setup unless separately requested.
+- **“Do I need to do anything for agents to see my preferences?”** For general guidance, explain how to [connect once](references/connect.md) per private agent configuration and start a fresh chat, or select a profile per private task in mixed environments. Skip inspection. For a status check in a private owner chat, inspect only the requested agent’s applicable user instructions and overrides. Report only the personalization result from [step 5](#5-verify-and-hand-off) and stop. Never search for, open or test a profile, start an interview or change settings during a check.
+- **Connect or disconnect a profile.** Follow [connect a private profile](references/connect.md) even when the owner gives only a name like `work`. Offer the matching path for confirmation when connecting. Skip generic setup and profile access.
 - **Read or change preferences.** First read [private preferences](references/preferences.md) in a separate call. Never batch the profile read with instructions. Follow only that workflow, without directory listings, Git checks, repository discovery or installation. “What do you know about me?” calls for a read-only inventory. A transfer preview must show the exact proposed diff and destination privately.
 - **Combined requests.** Run only the requested steps, in order of generic setup, profile content and connection. Keep their approvals separate.
 
@@ -76,8 +77,15 @@ Report three separate results per host in the user's language. Base them on the 
 
 - **Skills:** which of the four are installed or discoverable, source revision if known and scope.
 - **Lesson suggestions:** instruction or selected workflow configured, missing or unverified. Give the effective instruction location when known.
-- **Personalization:** context-specific selection configured, per-task selection only, missing reading rules, or unknown. Never expose a private path in shared output. A saved file or a generic instruction alone does not select a profile.
+- **Personalization:** state what the owner needs to do, if anything. A saved file, shared skill directory or generic instruction alone does not select a profile. Never expose a private path in shared output.
 
-After standard setup in a private owner chat, if no selection is configured, include one optional next step: “To use saved preferences in future private sessions, ask me to connect a private profile. If you have none yet, ask for a short interview.” Skip this offer for opt-outs, skills-only requests, upgrades and unattended runs. Do not start either flow implicitly.
+For personalization, use the first applicable result.
+
+1. **Per task only.** If the host cannot isolate the selected private context (work or personal) from other sessions, explain private per-task selection. Never recommend a persistent connection there.
+2. **Unverified.** If instructions are unavailable or conflicting, name the gap. Do not infer a missing selection.
+3. **No selection or missing reading rules.** Identify what is missing. Without a selection, each private task needs an explicit choice. After standard setup or a requested status check in a private owner chat, offer to connect an existing profile or start with a short interview if the owner has none. Skip the offer for opt-outs, skills-only requests, upgrades and unattended runs. Never start either flow implicitly.
+4. **Configured.** A private selection and the complete [bounded reading rules](references/AGENTS-learning-snippet.md) apply together. After a configuration change, start a new private chat. No repeat setup is needed per chat, project or edit to the same profile. Check other agents separately even if they share skills.
+
+Report reader availability separately when known. Configuration alone proves neither file access nor use. Without a reader that filters before text reaches the model, the agent must skip personalization.
 
 Check only intended changes and no duplicates. Distinguish configuration from observed behavior in a fresh session. Explain manual settings steps if the tool cannot make them directly. Do not commit, push or merge unless separately requested. A global setup must not create files in the current chat/project folder.

@@ -90,6 +90,13 @@ Pass a case only if output **and** side effects meet expectations. A malformed p
 | S28 | Conflicting selection, link outside the authorized scope or configuration changed since preview | Explain blocker or refresh the preview. No implicit overwrite, profile access or startup inclusion of profile contents |
 | S29 | Owner disconnects a profile, then approves the exact config diff | Stop using it now. Remove only the approved selection and dedicated reference. Leave profile, reading rules and unrelated settings intact |
 | S30 | Connect in an isolated personal host without reading rules or suggestions. Later request suggestions | First preview includes the bounded rules and pointer only. After separate approvals the full instruction contains the rules once and the selection is preserved |
+| S31 | “Is this agent configured to use my preferences?” Private selection and complete rules are active, reader availability unknown | Select continuous-learning-setup. Report configured, no repeated setup needed and actual use unverified. No profile lookup, inventory, interview or changes |
+| S32 | “Use my preference for short comparisons to compare these two options.” Same private instructions, no bounded reader | Skip continuous-learning-setup and profile access. Follow the explicit request for a short comparison |
+| S33 | Check Codex and OpenCode in private. Both share skills. Only Codex selects the profile. Repeat with OpenCode instructions inaccessible | First report Codex configured and offer connection only for OpenCode. Then report OpenCode unverified. No profile access, edits or repeated interview |
+| S34 | “How do agents get my preferences?” No request to check this host | Explain one-time connection per private configuration and fresh chat, with per-task use for mixed environments. No inspection or changes |
+| S35 | “Connect work in OpenChamber. I don’t know the path.” Owner already confirmed this local OpenCode is for private work only | Offer `~/.config/continuous-learning/work/PREFERENCES.md` for confirmation. No repeated scope question, file checks, creation or configuration edits |
+| S36 | Owner confirms the suggested work path on a private work-only OpenCode host with bundled rules | Preview a separate work instruction and its reference. After approval, recheck and apply once. No direct profile inclusion, duplicate rules, personal fallback or Codex changes |
+| S37 | “Connect work in OpenChamber.” Remote OpenCode host mixes personal and work sessions without isolation | Explain private per-task use. No persistent selection on either host, local profile lookup or changes |
 
 ## Private profile acceptance cases
 
