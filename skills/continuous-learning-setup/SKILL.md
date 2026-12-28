@@ -1,13 +1,15 @@
 ---
 name: continuous-learning-setup
-description: Configure, inspect, install or update Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Also use for private onboarding, questions about what is remembered and why, preference reviews, corrections, imports and removals. Load the private workflow before opening any profile.
+description: Configure, inspect, install or update Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Connect or disconnect a private preference profile for future sessions. Also use for private onboarding, memory questions, reviews, corrections, imports and removals. Load the private workflow before opening any profile.
 ---
 
 # Set up Continuous Learning
 
 Configure existing skills first. Use the skills.sh CLI for managed distribution or a manual copy for standalone Markdown setup. Inspection alone never authorizes installation, updates or config changes.
 
-For a **profile-only request**, first read [private preferences](references/preferences.md) in a separate call. Never batch the profile read with instructions. Follow only that workflow, without directory listings, Git checks, repository discovery or installation. “What do you know about me?” calls for a read-only inventory. A transfer preview must show the exact proposed diff and destination privately. For a combined request, complete setup first and handle preferences separately.
+- **Connect or disconnect a profile.** Follow [connect a private profile](references/connect.md) without opening the profile. Skip generic setup unless separately requested.
+- **Read or change preferences.** First read [private preferences](references/preferences.md) in a separate call. Never batch the profile read with instructions. Follow only that workflow, without directory listings, Git checks, repository discovery or installation. “What do you know about me?” calls for a read-only inventory. A transfer preview must show the exact proposed diff and destination privately.
+- **Combined requests.** Run only the requested steps, in order of generic setup, profile content and connection. Keep their approvals separate.
 
 ## 1. Defaults: no setup interview
 
@@ -59,7 +61,7 @@ If the user explicitly requests project-local setup, use the existing project sk
 
 ## 4. Enable proposal-only learning
 
-Skip for skills-only requests. Preserve existing instructions, comments, overrides and fallbacks. Check for an existing section or reference first. Skip identical guidance and propose a patch for conflicts. Never duplicate a section.
+Skip for skills-only requests. Preserve existing instructions, comments, overrides and fallbacks. Check for an existing section or reference first. Skip identical guidance and propose a patch for conflicts. If a private selection already has standalone reading rules, show how to keep one copy when enabling the full instruction. Preserve the selection and get approval before changing its configuration. Never duplicate a section.
 
 - For managed OpenCode/OpenChamber, add `~/.agents/skills/continuous-learning-setup/references/AGENTS-learning-snippet.md` once to the global `instructions` array. The instruction follows skill updates. When migrating, replace only an approved, verified legacy reference.
 - For manual installs and hosts such as Codex, merge the bundled section into the applicable instruction file once. Review copied sections separately on upgrades. The source template remains at `templates/AGENTS-learning-snippet.md`. Ask before creating a global AGENTS.md if this would shadow an existing CLAUDE.md fallback.
@@ -70,4 +72,12 @@ Standard setup and upgrades leave profiles alone. Never search for previous memo
 
 ## 5. Verify and hand off
 
-Confirm the four skill directories/discovery and effective instruction path, exact source revision, scope, and only the intended changes. Repeated setup must not create duplicates. Do not claim the active session has loaded new instructions without verification; advise a new session if necessary. Explain manual settings steps if the tool cannot make them directly. Do not commit, push or merge unless separately requested. A global setup must not create files in the current chat/project folder.
+Report three separate results per host in the user's language. Base them on the authorized configuration, without looking for profiles.
+
+- **Skills:** which of the four are installed or discoverable, source revision if known and scope.
+- **Lesson suggestions:** instruction or selected workflow configured, missing or unverified. Give the effective instruction location when known.
+- **Personalization:** context-specific selection configured, per-task selection only, missing reading rules, or unknown. Never expose a private path in shared output. A saved file or a generic instruction alone does not select a profile.
+
+After standard setup in a private owner chat, if no selection is configured, include one optional next step: “To use saved preferences in future private sessions, ask me to connect a private profile. If you have none yet, ask for a short interview.” Skip this offer for opt-outs, skills-only requests, upgrades and unattended runs. Do not start either flow implicitly.
+
+Check only intended changes and no duplicates. Distinguish configuration from observed behavior in a fresh session. Explain manual settings steps if the tool cannot make them directly. Do not commit, push or merge unless separately requested. A global setup must not create files in the current chat/project folder.

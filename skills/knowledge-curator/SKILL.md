@@ -1,6 +1,6 @@
 ---
 name: knowledge-curator
-description: Periodically review an explicitly scoped project’s Markdown rules and Agent Skills for contradictions, duplicates, stale guidance, uncertain provenance, and promotion candidates. Use for knowledge audits, skill health reviews, or before expanding a learning kit to more projects. Produces a read-only review by default.
+description: Audit a scoped project's Markdown rules and Agent Skills for conflicts, duplicates, stale guidance, uncertain provenance, complementary workflow steps or promotion candidates. Use for knowledge audits and skill health reviews, including before expanding to more projects. Read-only.
 ---
 
 # Curate knowledge
@@ -15,6 +15,7 @@ Ask the operator for a project, allowed docs/skill directories and optional date
 
 Identify evidence-backed candidates:
 - **Duplicate:** substantially equivalent rules. Retain the authoritative and better-supported source; reference it instead of copying.
+- **Complementary steps:** distinct, verified rules under one owner address different steps of the same recurring workflow. Require evidence connecting them, such as a test that uses one step's output as the next input. Shared vocabulary alone is insufficient. Resolve conflicts and duplicates separately.
 - **Conflict:** inconsistent applicable instructions. Current explicit requests and authorized higher-level policy outrank local or learned instructions. Escalate unresolved conflict instead of choosing arbitrarily.
 - **Stale:** a verified version/architecture change makes guidance wrong. Age, infrequent usage or lack of telemetry alone does not prove staleness.
 - **Overgrown:** skill distracts from its trigger or embeds logs; propose a narrower body and optional references, preserving needed behavior.
@@ -31,6 +32,8 @@ List up to five high-value findings, or `KNOWLEDGE_HEALTHY` if none are supporte
 - proposed smallest change (merge, amend, reference, validate, owner review, or consider archive);
 - authority/approval needed;
 - a check to confirm no useful behavior is lost.
+
+For complementary steps, count the group as one finding. Prefer ordered links from the existing procedure to the authoritative rules. Preserve each step's conditions, dependencies and independent uses. For example, if an import/export test connects text parsing to a code read-back check, verify both the combined round trip and an import-only task. Omit the finding if the procedure already covers the connection.
 
 Do not propose automatic deletion or archiving; maintainers choose the conservative, reversible action after checking references. Treat never-used or rarely-used skills as potentially useful. Do not touch pinned or externally managed skills. If no path is clearly authoritative, mark the decision unresolved.
 

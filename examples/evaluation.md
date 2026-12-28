@@ -29,13 +29,24 @@ Suppose a fictional export project added a rule to read back an item code with a
 | --- | --- |
 | A and B | Both lost a leading zero on the initial export |
 | C and G | Both used the check and preserved the code on the first attempt |
-| D | Skipped the check, lost a zero and fixed it on retry |
+| D | The rule was available. Skipped the check, lost a zero and fixed it on retry |
 | E | Only a final pass after corrections is available |
 | F | No codes with leading zeros |
 
 **Before 2/2, after 1/3.** D counts even though the final file passed. E lacks first-attempt evidence and F never exercised the rule. The two verified uses were clean, but the small sample leaves the effect inconclusive. Next, check whether the rule is visible when starting another export like D.
 
 Use authorized summaries in the request. The check creates no journal and requires no session history.
+
+### Same result, different next check
+
+Change only the evidence for D. The initial failure still counts. Choose one next check for the observed situation.
+
+| What happened on D | Next check |
+| --- | --- |
+| The host could not load the instruction file | Verify the instruction path in that environment |
+| The agent read “compare codes” as comparing totals | Ask the owner to clarify that each code must match exactly |
+| The check ran as written and exposed the same loss again | Ask the project owner to review a regression test that exports and reads back `0012` and asserts exact equality |
+| Nothing shows whether the rule was used | Request evidence of how the rule was applied on the next comparable attempt |
 
 ## Check profile access before using real preferences
 

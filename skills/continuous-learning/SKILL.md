@@ -46,6 +46,8 @@ next-check: <when the rule applies, the repeat error and what to verify on the f
 status: awaiting-approval
 ```
 
+For project candidates only, optionally insert one `avoid: <misleading shortcut and why it failed>` line before `change`. Include it only when a plausible shortcut demonstrably failed and knowing why changes the next decision. Cite the observation in `evidence` and give the verified alternative in `change`. Omit guesses, incidental retries and failure histories.
+
 Combine all eligible private preferences into one candidate using the fixed block below. Keep private details, supporting evidence and profile paths out of all output, including project proposals and progress updates.
 
 ```text

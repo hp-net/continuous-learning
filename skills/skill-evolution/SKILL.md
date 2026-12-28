@@ -16,7 +16,8 @@ Inspect existing effective skills, including their referenced resources, in the 
 ## 2. Design a minimal patch
 
 - Preserve the existing skill's name, metadata, user-written intent and useful references.
-- Write a durable rule or ordered procedure with a clear trigger, reason and observable validation criterion. Record the solution, not historical narration or copied transcripts.
+- Write a durable rule or ordered procedure with a clear trigger, reason and observable validation criterion. Keep a verified shortcut warning only if it changes the choice of step. Omit incident history and transcripts.
+- For a new skill or a change to its description or trigger, include a pair of realistic requests in the validation plan. One should select the skill and a similar one should leave it inactive.
 - Put stable project facts in the project's existing docs; reference them from a skill rather than duplicating them.
 - Use concise Markdown; keep supporting, nonessential examples under `references/` and link to them from the skill body.
 - Only create a new skill if no existing skill owns the workflow. Use a lowercase hyphenated directory/name, valid YAML frontmatter containing at least `name` and `description`, and specific activation conditions in the description. Keep the main instructions focused.
@@ -33,4 +34,4 @@ Edit only permitted files in the current project scope. No symlink traversal to 
 
 Validate frontmatter and directory name, ensure relative references resolve within scope, and check the diff contains only approved files/behavior. When practical, validate with an independent, realistic benign task following the updated skill and compare results to prior behavior. If not performed, mark behavioral validation pending; never equate format validation with quality. Suggest rollback if the next usage regresses.
 
-Report changes, safe evidence, checks, limitations, and the review/merge decision required. Git history, not appended changelogs in every skill, stores revision history.
+Report expected and observed selection for each planned request separately from task correctness. Mark selection pending if the host cannot show it. Report changes, safe evidence, checks, limitations, and the review/merge decision required. Git history, not appended changelogs in every skill, stores revision history.
