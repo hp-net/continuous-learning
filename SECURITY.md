@@ -16,6 +16,8 @@ Policy/security changes, shared infrastructure, protected files, destructive mig
 
 ## Enforcement vs instructions
 
+For knowledge reviews, prepare an isolated snapshot containing only reviewed Markdown or sanitized excerpts. Restrict the runner to that input and disable automatic context loading from the original workspace. If using a filter, ensure it also protects previews, search results and errors before any tool output reaches the model. Redacting the final answer cannot undo an earlier disclosure. Recheck changed inputs before reusing a snapshot or running a scheduled review.
+
 The skills are instructions to models, not a security sandbox. A sufficiently privileged coding agent can ignore them. Treat automatic learning stages as read-only where the runner supports it; otherwise use a separate read-only checkout or an isolated runner with restricted filesystem, network and credentials. Do not assume a YAML permission field has the same effect across agents. A post-run clean diff is useful but cannot prove there were no external side effects.
 
 For an organizational deployment, validate the LLM provider, retention settings, Git access and sandbox/permission model before running on sensitive repositories. Use project-specific allowlists and approval mechanisms; avoid importing historic transcripts by default.

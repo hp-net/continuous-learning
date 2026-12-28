@@ -55,9 +55,9 @@ status: awaiting-approval
 
 > Use skill-evolution to propose a patch to our testing skill. Show the diff and two example requests, one that should trigger the skill and one that should skip it.
 
-**Review project instructions.** Give [knowledge-curator](skills/knowledge-curator/SKILL.md) specific files to compare.
+**Review project instructions.** Paste sanitized excerpts into [knowledge-curator](skills/knowledge-curator/SKILL.md) in a session without access to the original files. For a larger review, [isolate a checked copy](SECURITY.md#enforcement-vs-instructions) and specify which current files are safe to share with the model.
 
-> Use knowledge-curator to compare AGENTS.md and docs/testing.md. Flag conflicts, duplicates and steps that belong in the same procedure. Leave both files unchanged.
+> Use knowledge-curator to compare only these sanitized excerpts. The project guide says “Run all tests before each commit.” The testing guide says “Run only unit tests before each commit.” Flag any conflict and suggest how to resolve it. Leave files unchanged.
 
 ## Private preferences
 

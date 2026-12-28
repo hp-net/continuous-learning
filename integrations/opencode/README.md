@@ -39,6 +39,6 @@ For an explicit project-only request, use the existing project root (`.agents/sk
 
 - "Use continuous-learning to review this completed task. Propose only verified lessons. Do not modify files."
 - "Use skill-evolution to propose a focused patch to the existing test skill based on the verified correction."
-- "Use knowledge-curator to audit the explicitly scoped project docs and skills. Do not modify anything."
+- "Use knowledge-curator to compare only the sanitized excerpts below. Report any gaps and leave files unchanged." Paste the excerpts in an [isolated session](../../SECURITY.md#enforcement-vs-instructions).
 
 Learning skips general chats, setup and projects that opt out. Keep private preferences in an explicitly selected local file outside repositories. Do not import history or enable automatic knowledge writes.

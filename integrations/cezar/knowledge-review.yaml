@@ -5,7 +5,13 @@ steps:
     name: Audit knowledge scope
     skill: knowledge-curator
     prompt: |
-      Audit only the authorized paths identified in this brief: {{task}}
+      Audit only the authorized inputs identified in this brief: {{task}}
       If the scope is not explicit, ask for it before inspecting anything.
-      Return a maintenance plan or KNOWLEDGE_HEALTHY.
+      A list of paths alone does not clear their contents for the model.
+      If no safe input is available, return an incomplete plan before reading.
+      Use only inputs cleared for the model at this revision or sanitized
+      before model access. Never inspect raw content to check its safety.
+      Leave changed files unopened until cleared again for this run.
+      Mark the plan incomplete for skipped inputs. Return KNOWLEDGE_HEALTHY
+      only after complete coverage with no findings.
       Do not change, delete, archive, publish, or synchronize files.

@@ -45,4 +45,4 @@ Supply previous task answers, review feedback, relevant safe evidence and result
 3. Separate learning-edit task: use `skill-evolution`, or edit the relevant project document, on a fresh branch with the latest base. Re-review proposed patch if another task changed the target.
 4. Inspect the knowledge diff and merge manually via normal review. Worktree cleanup must not be the only storage for accepted knowledge.
 
-Use Cezar's scheduler with `knowledge-review` only after a manual pilot; provide a narrowly scoped list of docs and skill folders in the scheduled prompt. This kit does not schedule or start jobs.
+Pilot `knowledge-review` manually before scheduling. [Restrict the runner](../../SECURITY.md#enforcement-vs-instructions) to a sanitized snapshot or to documents cleared for model input at the reviewed revision. A recurring folder selection alone cannot clear new or changed files. Check incomplete reviews before relying on the result. This kit does not schedule or start jobs.
