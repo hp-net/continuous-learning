@@ -73,3 +73,7 @@ npx skills update -g --source hp-net/continuous-learning
 ```
 
 OpenCode can load the bundled instruction directly. If you copied instructions into an agent’s configuration, [review those separately](integrations/opencode/README.md#shared-global-install). Updates leave private profiles untouched.
+
+## License
+
+[MIT](LICENSE.md)
