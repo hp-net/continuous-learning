@@ -1,18 +1,22 @@
 # Continuous Learning
 
-Portable Agent Skills that help coding agents learn from verified fixes and your feedback. Keep project knowledge in existing Markdown, skills and Git; keep personal preferences private. No runtime, services, databases, package installation or automatic transcript collection.
+Portable Agent Skills that help coding agents learn from verified fixes and your feedback. Keep project knowledge in existing Markdown, skills and Git; keep personal preferences private. The kit is Markdown and YAML. It needs no runtime and collects no transcripts.
 
 ## Quick setup
 
-**In any agent chat, even an empty OpenChamber chat, ask:**
+### OpenCode, OpenChamber and Codex
 
-> Set up Continuous Learning globally for the current user and active agent. Read and follow the setup skill from https://github.com/hp-net/continuous-learning/blob/main/skills/continuous-learning-setup/SKILL.md. Install all four skills and enable proposal-only learning after meaningful project work. Preserve existing instructions and skills.
+For a fresh shared install, use the [skills.sh CLI](https://skills.sh/docs/cli). Check the [migration guide](integrations/opencode/README.md) first if you already have local copies.
 
-The default is a user-level install, not a project install. No project selection, preference profile, database or extra program is required. Explicitly ask for project-local setup or skills-only discovery if desired. The repository is private; the agent needs authorized GitHub access or a local clone.
+```sh
+npx skills add hp-net/continuous-learning -g -a opencode codex --skill '*'
+```
 
-### OpenChamber, OpenCode, Codex, Claude Code
+This installs four skills for discovery in `~/.agents/skills/`. In a new session on each host where you want proposal-only learning, ask the agent to configure it.
 
-The setup skill chooses the active agent's global paths automatically. In OpenChamber/OpenCode, it uses `~/.config/opencode/skills/` and `~/.config/opencode/AGENTS.md` (or existing compatible shared skills). See [interactive agents](integrations/opencode/README.md) for all paths and safe manual setup.
+> Use continuous-learning-setup to enable proposal-only learning for this user on the current host. Keep existing instructions and verify the installation.
+
+OpenChamber uses OpenCode. An empty chat is fine. For Claude Code, isolated hosts, pinned revisions or setup without Node, follow the [manual paths](integrations/opencode/README.md) using the [setup skill](skills/continuous-learning-setup/SKILL.md) from an authorized checkout. Project-local setup and a private interview are separate requests.
 
 ### Cezar
 
@@ -35,7 +39,7 @@ In the current user's cockpit, add `hp-net/continuous-learning` in Settings → 
 4. **Check the outcome.** On request, compare first attempts on similar tasks before and after the change. See the [worked example](examples/evaluation.md).
 5. **Curate**: periodically run `knowledge-curator` on specified project docs and skills. Never prune merely because a skill is old or rarely used.
 
-Standard setup merges the [AGENTS.md snippet](templates/AGENTS-learning-snippet.md) into the active agent’s user-level instructions. It applies to substantive, authorized project tasks and respects opt-outs. An explicit standing preference can trigger a private review flag even when there is no project lesson. Optionally append the [Cezar learning step](integrations/cezar/README.md) to a selected workflow. These instructions rely on the agent following them. No automatic writes, commits, pushes or merges.
+Standard setup links or merges the [bundled instruction](skills/continuous-learning-setup/references/AGENTS-learning-snippet.md) into the active agent’s user-level instructions. It applies to substantive, authorized project tasks and respects opt-outs. An explicit standing preference can trigger a private review flag even when there is no project lesson. Optionally append the [Cezar learning step](integrations/cezar/README.md) to a selected workflow. These instructions rely on the agent following them. No automatic writes, commits, pushes or merges.
 
 ## Where knowledge lives
 
@@ -68,7 +72,7 @@ The inventory separates confirmed choices, [old template examples](skills/contin
 
 For work, select a separate file such as `~/.config/continuous-learning/work/PREFERENCES.md`. Select the file per private task or in trusted user instructions specific to that environment. For example, “Compare these drafts using my communication preferences in `~/.config/continuous-learning/work/PREFERENCES.md`.” Generic questions skip the profile. Your current request takes precedence.
 
-Load the [user instruction](templates/AGENTS-learning-snippet.md) before providing a profile path. It limits ordinary personalization to one topic in one section, up to three complete bullets and 600 characters per task. If the agent cannot filter before returning text or the selection exceeds either limit, it skips personalization. This limit does not cap total model tokens or restrict mandatory project instructions.
+Load the [user instruction](skills/continuous-learning-setup/references/AGENTS-learning-snippet.md) before providing a profile path. It limits ordinary personalization to one topic in one section, up to three complete bullets and 600 characters per task. If the agent cannot filter before returning text or the selection exceeds either limit, it skips personalization. This limit does not cap total model tokens or restrict mandatory project instructions.
 
 Instructions alone cannot enforce file access. [Test the reader with synthetic data](examples/evaluation.md) before selecting a real file. For sensitive profiles, use a reader restricted to the intended excerpt or provide only that excerpt in private.
 
@@ -92,9 +96,26 @@ This generic kit can be shared across projects; learned knowledge cannot automat
 
 ## Updating
 
-Run the setup skill again using the desired reviewed source revision. It inventories existing files, skips identical copies and proposes a diff before changing a customized skill. For a Cezar catalog use its native update/ref mechanism. Prefer pinned revisions for organizational use.
+For the shared install, check just this source. Review incoming changes, including the OpenCode instruction, and resolve any local edits before running the second command.
+
+```sh
+npx skills check -g --source hp-net/continuous-learning
+npx skills update -g --source hp-net/continuous-learning
+```
+
+These commands track the default branch (`main`). OpenCode can load the bundled file directly. Review copied instructions separately after upgrades. For manual installs, rerun setup from the desired revision. Cezar uses its own catalog and ref. Prefer reviewed commit pins for organizational use.
 
 Upgrades leave profiles untouched. Ordinary personalization skips **all unmarked entries**, including custom choices from earlier versions. Ask for a private inventory, select the choices you still want and review the proposed markers before approving the edit. The agent never confirms old entries in bulk.
+
+## Releasing a version
+
+The [Skills release workflow](.github/workflows/skills-release.yml) validates pull requests and pushes to `main`. Publishing a numbered release is a separate maintainer action.
+
+1. Review the diff, run relevant [acceptance cases](tests/behavior-cases.md) and record any pending host checks. Review any approval boundary changes explicitly.
+2. In GitHub Actions, choose **Skills release → Run workflow**, select `main` and enter an unused version such as `v1.2.3`. The workflow validates the selected commit and creates a Git tag and GitHub Release at that commit.
+3. Verify access with `npx skills add hp-net/continuous-learning --list` and check a managed installation as above. For exact reproduction use the release commit in a manual checkout or Cezar's ref.
+
+[skills.sh discovers skills from GitHub](https://skills.sh/docs/faq). A push to `main` makes changes available to CLI users, even before a release. Tags mark reviewed snapshots. The public directory uses anonymous installation telemetry. There is no separate upload or guaranteed listing time. The workflow checks discovery without generating installation counts.
 
 ## Evaluation and sources
 

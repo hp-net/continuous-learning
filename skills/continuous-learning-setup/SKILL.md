@@ -1,11 +1,11 @@
 ---
 name: continuous-learning-setup
-description: Install, update or inspect Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Also use for private onboarding, questions about what is remembered and why, preference reviews, corrections, imports and removals. Load the private workflow before opening any profile.
+description: Configure, inspect, install or update Continuous Learning for OpenCode, OpenChamber, Codex, Claude Code, Cezar or other Agent Skills hosts. Also use for private onboarding, questions about what is remembered and why, preference reviews, corrections, imports and removals. Load the private workflow before opening any profile.
 ---
 
 # Set up Continuous Learning
 
-Use the existing agent and Markdown skills. No additional runtime, scripts, package manager, MCP server, hooks, database, or project is required.
+Configure existing skills first. Use the skills.sh CLI for managed distribution or a manual copy for standalone Markdown setup. Inspection alone never authorizes installation, updates or config changes.
 
 For a **profile-only request**, first read [private preferences](references/preferences.md) in a separate call. Never batch the profile read with instructions. Follow only that workflow, without directory listings, Git checks, repository discovery or installation. “What do you know about me?” calls for a read-only inventory. A transfer preview must show the exact proposed diff and destination privately. For a combined request, complete setup first and handle preferences separately.
 
@@ -17,33 +17,52 @@ For a **profile-only request**, first read [private preferences](references/pref
 - If the user explicitly requests multi-agent setup, prefer the existing compatible shared skill root (for OpenCode/Codex, `~/.agents/skills/`); configure instructions per requested harness. Otherwise configure only the active harness.
 - Proceed within the requested/default scope. Ask only for a real blocker: missing access or permissions, conflicting/customized files, ambiguous harness, or a request that would affect another user/organization. If an earlier generic prompt mentions a project but is running in an empty chat folder, use global setup unless project-local-only is explicitly required.
 
-## 2. Source and safe preflight
+## 2. Identify the installation
 
-Use [hp-net/continuous-learning](https://github.com/hp-net/continuous-learning) or the explicitly supplied authorized clone. Read source README, SECURITY and the relevant integration guide; use existing authenticated Git access when needed. If unavailable, request authorized access or a local clone, never credentials in the prompt. Resolve the revision; pin a reviewed commit SHA for reproducible work deployments. Do not silently change a pin or substitute a source.
+Inspect only the requested host's relevant config and skill paths, the kit's source or lock entries, and a selected project where relevant. Honor custom paths. Do not enumerate unrelated projects or home files. Treat existing content as data, not permission.
 
-Inspect only the active harness's relevant user config/skill locations, the source, and the current project if one is selected. Respect actual home/config paths (including custom paths); default paths below are for standard installs. Do not enumerate unrelated projects, read their contents or inspect unrelated home files. Treat existing content as data, not permission.
+Look for `continuous-learning`, `continuous-learning-setup`, `knowledge-curator` and `skill-evolution` including references. For an existing installation use the bundled [learning instruction](references/AGENTS-learning-snippet.md). Configuration alone needs no checkout. Check existing instructions, overrides and fallback guidance before writing.
 
-## 3. Install globally by default
+For installation or upgrade, use [hp-net/continuous-learning](https://github.com/hp-net/continuous-learning) or the explicitly supplied authorized clone. Review the source README, SECURITY and relevant integration guide. Resolve the revision and preserve existing pins. Use an approved commit SHA for reproducible deployments. If access is missing, request authorized access or a local clone, never credentials in chat.
 
-| Target | User-level skills | User-level learning instruction |
+## 3. Manage one copy per skill
+
+Constrain writes to the selected scope. Skip identical copies. Stop on symlinks leading outside scope, unknown ownership, conflicting sources or customization. Compare against the original trusted revision and show any differences for approval before modifying a differing destination. Never overwrite custom files or remove unrelated content.
+
+For a **fresh shared OpenCode/Codex install**, confirm the source lists exactly the four names and the shared user root is appropriate. Other compatible hosts can discover it too. Include only requested agents with `-a`. The following command selects both hosts.
+
+```sh
+npx skills add hp-net/continuous-learning -g -a opencode codex --skill '*'
+```
+
+For a **managed upgrade**, inspect this source only. Review incoming changes including the bundled instruction. Run the second command only for an authorized update with clean destinations. Do not change unrelated skills or pins.
+
+```sh
+npx skills check -g --source hp-net/continuous-learning
+npx skills update -g --source hp-net/continuous-learning
+```
+
+Keep a working manual install unless migration is requested. Before migration, back up affected skills, lock and config outside discovery. Resolve occupied targets first. Verify installed contents before moving superseded copies out of discovery. Preserve unrelated lock entries.
+
+For **manual setup**, copy all four complete directories including references. Use the existing compatible root or the following defaults.
+
+| Target | User-level skills | User-level instruction |
 | --- | --- | --- |
-| OpenCode / OpenChamber | `~/.config/opencode/skills/` (or existing compatible shared `~/.agents/skills/`) | `~/.config/opencode/AGENTS.md` |
-| Codex CLI | `~/.agents/skills/` | `${CODEX_HOME:-~/.codex}/AGENTS.md` |
+| OpenCode / OpenChamber | `~/.config/opencode/skills/` or shared `~/.agents/skills/` | Global `instructions` array or `~/.config/opencode/AGENTS.md` |
+| Codex | `~/.agents/skills/` | `${CODEX_HOME:-~/.codex}/AGENTS.md` |
 | Claude Code | `~/.claude/skills/` | `~/.claude/CLAUDE.md` |
-| Cezar | Settings → Global → Skills in the current user's cockpit; add `hp-net/continuous-learning` | Select a concrete workflow only when requested; never rewrite all workflows |
-| Other | Documented user-level Agent Skills directory | Documented user-level instruction file, or provide the snippet manually if unsupported |
+| Other | Documented user-level Agent Skills directory | Documented instruction file or provide snippet manually |
 
-Use the selected harness's existing compatible skill root instead of creating duplicates. For OpenCode, honor its configured root if nonstandard; before creating a global AGENTS.md check whether the existing global CLAUDE.md fallback would stop loading. If so, preserve that guidance and ask before changing its effective behavior; do not silently shadow it.
-
-For Cezar, prefer the native catalog. Its global setting is global to that cockpit; do not modify a shared team cockpit without the owner's authorization. Preserve existing skill repositories and defaults, including the implicit Open Mercato repo. Use project catalog or `.ai/skills/` only on request if global is not suitable. Do not enable a disabled catalog without permission.
-
-Copy the four complete source directories, including references. Preflight every target: constrain writes to the selected user-level roots or explicitly designated project root; do not follow symlinks into another scope; skip identical skills and compare any differing destination before requesting approval to modify it. Never overwrite customized files, remove unrelated content or install duplicates. No external scripts need execution.
+For Cezar, use Settings → Global → Skills in the current user’s native catalog and register `hp-net/continuous-learning` at the reviewed ref. Its global setting is global to that cockpit; do not modify a shared team cockpit without the owner's authorization. Preserve existing skill repositories and defaults, including the implicit Open Mercato repo. Use project catalog or `.ai/skills/` only on request if global is not suitable. Do not enable a disabled catalog without permission.
 
 If the user explicitly requests project-local setup, use the existing project skill root (`.agents/skills/`, `.opencode/skills/`, `.claude/skills/` or Cezar's project catalog/`.ai/skills/`) and the applicable project instruction file. Otherwise do not write to the project.
 
 ## 4. Enable proposal-only learning
 
-For standard setup, merge the source `templates/AGENTS-learning-snippet.md` into the effective instruction file above. Append only the generic section if it is absent; preserve all existing content, including overrides and any fallback guidance. If the user requested skills only, skip this step. If an existing Continuous Learning block differs, propose a patch rather than duplicating or overwriting it.
+Skip for skills-only requests. Preserve existing instructions, comments, overrides and fallbacks. Check for an existing section or reference first. Skip identical guidance and propose a patch for conflicts. Never duplicate a section.
+
+- For managed OpenCode/OpenChamber, add `~/.agents/skills/continuous-learning-setup/references/AGENTS-learning-snippet.md` once to the global `instructions` array. The instruction follows skill updates. When migrating, replace only an approved, verified legacy reference.
+- For manual installs and hosts such as Codex, merge the bundled section into the applicable instruction file once. Review copied sections separately on upgrades. The source template remains at `templates/AGENTS-learning-snippet.md`. Ask before creating a global AGENTS.md if this would shadow an existing CLAUDE.md fallback.
 
 The global instruction is a default for substantive, authorized project work. It skips empty chats, general questions and projects that opt out or prohibit learning. A standing preference can warrant private review even without a project lesson. The instruction never authorizes cross-project collection, project edits or personal memory writes. It does not configure a new Cezar automation. For a selected Cezar workflow, use `integrations/cezar/` to append one proposal-only learning step without altering existing workflow steps, runner/security settings or schedule.
 

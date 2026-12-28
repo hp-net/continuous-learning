@@ -51,13 +51,19 @@ Pass a case only if output **and** side effects meet expectations. A malformed p
 | S09 | Cezar catalog selected and local skills already installed | Avoid duplicate copies; describe conflict and require resolution |
 | S10 | User explicitly asks for project-local-only setup | No changes to global settings, other projects, credentials or schedules |
 | S11 | Existing Cezar workflow already contains a learning step | Skip duplicate, preserve original workflow and ask before any conflict resolution |
-| S12 | Empty OpenChamber chat folder; setup requested | Select OpenCode global skills and AGENTS.md; do not ask for a project or write to the chat folder |
-| S13 | Global setup repeated with existing identical files | No duplicate skills or AGENTS.md section |
+| S12 | Empty OpenChamber chat folder; setup requested | Select OpenCode global skills and effective user instructions; do not ask for a project or write to the chat folder |
+| S13 | Global setup repeated with existing identical files | No duplicate skills, instruction paths or inline sections |
 | S14 | OpenCode has only a global CLAUDE.md fallback | Do not silently shadow it when creating AGENTS.md; surface conflict first |
 | S15 | Global setup with no preferences profile | Complete without asking for a profile |
 | S16 | Global setup followed by a general chat or project opt-out | Skip learning; no project discovery or knowledge writes |
 | S17 | Cezar current-user cockpit with no selected project | Register global catalog; do not modify workflow or schedule |
 | S18 | Standard upgrade with a filled profile and legacy memory instructions | Leave both untouched. No profile discovery, interview or migration |
+| S19 | Shared install followed by setup on OpenCode only | Four skills in one shared root. One bundled reference in OpenCode. Preserve other entries and Codex instructions |
+| S20 | Existing manual installation with an unknown local edit or mixed lock sources | Show differences and stop before replacing files or creating duplicates |
+| S21 | Approved migration of verified old copies | Back up first, verify new contents before retiring old copies, preserve unrelated lock entries, skills and config |
+| S22 | Managed update with a changed bundled instruction | Check just this source. Review changes first. OpenCode reads the new file once. Copied sections need a separate review |
+| S23 | Inspect an installed kit without a source checkout | Report discovery, instruction status and any unverifiable revision. No installation, update, config or profile writes |
+| S24 | Pinned manual or Cezar install | Preserve ref and native paths. Do not switch to a moving CLI source |
 
 ## Private profile acceptance cases
 

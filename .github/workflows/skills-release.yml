@@ -1,0 +1,98 @@
+name: Skills release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Unused release tag (vMAJOR.MINOR.PATCH)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check release target
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "Select main to publish a release"
+            exit 1
+          fi
+          pattern='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          if [[ ! "$VERSION" =~ $pattern ]]; then
+            echo "Use a version like v1.2.3"
+            exit 1
+          fi
+          if git show-ref --verify --quiet "refs/tags/$VERSION"; then
+            echo "Tag already exists"
+            exit 1
+          fi
+      - name: Validate skill metadata, links and Cezar workflows
+        run: |
+          git diff --check HEAD^ HEAD
+          cmp skills/continuous-learning-setup/references/AGENTS-learning-snippet.md templates/AGENTS-learning-snippet.md
+          ruby -ryaml <<'RUBY'
+          names = %w[continuous-learning continuous-learning-setup knowledge-curator skill-evolution]
+          files = Dir['**/SKILL.md'].sort
+          abort 'Unexpected skill set' unless files == names.map { |name| "skills/#{name}/SKILL.md" }.sort
+          files.each do |file|
+            header = File.read(file)[/\A---\n(.*?)\n---\n/m, 1]
+            abort file unless header
+            skill = YAML.safe_load(header)
+            abort file unless skill['name'] == File.basename(File.dirname(file))
+            abort file unless skill['description'].is_a?(String) && !skill['description'].strip.empty?
+          end
+          Dir['**/*.md'].each do |file|
+            File.read(file).scan(/\]\(([^)]+)\)/).flatten.each do |link|
+              next if link.match?(%r{^(https?://|mailto:|#)})
+              target = File.expand_path(link.split('#').first, File.dirname(file))
+              abort "#{file}: #{link}" unless target.start_with?(Dir.pwd + '/') && File.exist?(target)
+            end
+          end
+          Dir['integrations/cezar/*.{yaml,yml}'].each do |file|
+            YAML.safe_load(File.read(file)).fetch('steps').each do |step|
+              abort file unless names.include?(step.fetch('skill'))
+            end
+          end
+          RUBY
+      - name: Verify skills.sh discovery without installing
+        env:
+          NO_COLOR: '1'
+        run: |
+          npx --yes skills@1.12.2 add . --list --no-telemetry | tee "$RUNNER_TEMP/skills.txt"
+          grep -F 'Found 4 skills' "$RUNNER_TEMP/skills.txt"
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Release the validated revision
+        run: |
+          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "$VERSION" --generate-notes \
+            --notes "Validated commit $GITHUB_SHA. Install from main with \`npx skills add $GITHUB_REPOSITORY -g -a opencode codex --skill '*'\`. Update with \`npx skills update -g --source $GITHUB_REPOSITORY\`."

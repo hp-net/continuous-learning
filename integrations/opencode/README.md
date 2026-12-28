@@ -1,27 +1,44 @@
 # OpenCode, OpenChamber and interactive agents
 
-OpenChamber uses OpenCode underneath. OpenCode supports global and project-local skill and instruction directories: see the [skills reference](https://opencode.ai/docs/skills/) and [instructions reference](https://opencode.ai/docs/instructions/).
+OpenChamber uses OpenCode. See the [skill paths](https://opencode.ai/docs/skills/) and [instruction settings](https://opencode.ai/docs/instructions/). Use the actual config location on the host running the agent.
 
-## Default: global setup
+## Shared global install
 
-In **any** OpenChamber/OpenCode chat (including an empty chat), ask the agent to read the [setup skill](../../skills/continuous-learning-setup/SKILL.md) from the authorized source repository and follow it. No project selection is required.
+Use the [quick setup and update commands](../../README.md#quick-setup) for a fresh installation. The CLI needs Node and access to the Git repository. The installed skills are plain Markdown. OpenCode and Codex discover the same four directories under `~/.agents/skills/`. Other compatible agents can also see this root. Choose a host-specific path if isolation is required.
 
-| Harness | Global skills | Global instructions |
+Discovery alone does not activate learning. Run [continuous-learning-setup](../../skills/continuous-learning-setup/SKILL.md) on each requested host. For OpenCode, add this path once to the existing global `instructions` array in `opencode.json` or `opencode.jsonc`, preserving other entries and comments.
+
+```json
+{
+  "instructions": ["~/.agents/skills/continuous-learning-setup/references/AGENTS-learning-snippet.md"]
+}
+```
+
+This loads the [bundled instruction](../../skills/continuous-learning-setup/references/AGENTS-learning-snippet.md) directly. Review changes to it before updating. For Codex, merge the section once into the user instruction file below. Copied sections need a separate diff on each upgrade. Start a fresh session to verify discovery and the effective instruction.
+
+## Migrate existing copies
+
+1. Inspect the four kit names in both roots, the relevant CLI lock entries, active instruction references and inline sections. Compare complete directories against their original trusted revision. Stop on unknown ownership, symlinks, conflicting sources or edits and review the diff with the owner.
+2. Back up the affected directories, CLI lock and config outside discoverable skill paths. Keep private profiles out of the migration. If a target is already managed, use the scoped [update](../../README.md#updating). Resolve unmanaged files occupying the shared target before running `add`.
+3. Install once. Check all four names, source and bundled files against the reviewed revision before moving superseded copies outside discovery. Replace only a verified old instruction reference. Resolve a customized or inline section explicitly before adding another source.
+4. Verify one effective copy per name, one instruction per enabled host and unchanged unrelated configuration. On failure, restore the previous files and only the affected lock entries from backup, preserving concurrent edits.
+
+## Manual paths
+
+Copy the four complete directories from a reviewed checkout, including references. For proposal-only learning, merge the bundled section once, preserving existing guidance and fallbacks. [The original template path](../../templates/AGENTS-learning-snippet.md) remains available.
+
+| Host | Global skills | Global instruction file |
 | --- | --- | --- |
 | OpenCode / OpenChamber | `~/.config/opencode/skills/` | `~/.config/opencode/AGENTS.md` |
-| Codex CLI | `~/.agents/skills/` | `${CODEX_HOME:-~/.codex}/AGENTS.md` |
+| Codex | `~/.agents/skills/` | `${CODEX_HOME:-~/.codex}/AGENTS.md` |
 | Claude Code | `~/.claude/skills/` | `~/.claude/CLAUDE.md` |
 
-For shared OpenCode/Codex discovery, `~/.agents/skills/` is also supported by OpenCode. Choose one compatible root, not duplicate copies. Honor the agent host's real config location when customized. The setup skill merges the [learning instruction](../../templates/AGENTS-learning-snippet.md) without replacing existing instructions or shadowing an existing fallback. Start a new session if required for changes to take effect.
-
-This makes the skills available across projects for that user and enables proposal-only learning after meaningful approved project work. It does not add files to any project by default. Do not enable learning for projects that prohibit it; nothing is retained or written automatically.
-
-For manual setup, copy the four complete skill directories into that global root and append the generic instruction section to the applicable user-level instruction file. Never overwrite a modified skill or existing instruction. For project-local-only setup, explicitly request it; use the existing project skill root (`.agents/skills/`, `.opencode/skills/`, or `.claude/skills/`).
+For an explicit project-only request, use the existing project root (`.agents/skills/`, `.opencode/skills/` or `.claude/skills/`) and project instructions. Global setup leaves projects untouched.
 
 ## Use
 
-- "Use continuous-learning to review this completed task. Propose only verified lessons; do not modify any files."
+- "Use continuous-learning to review this completed task. Propose only verified lessons. Do not modify files."
 - "Use skill-evolution to propose a focused patch to the existing test skill based on the verified correction."
 - "Use knowledge-curator to audit the explicitly scoped project docs and skills. Do not modify anything."
 
-The global instruction relies on the agent following it. Learning skips general chats and setup. In a private project task, the agent may ask once about a standing choice or repeated style correction. Keep any private preferences in an explicitly selected local file outside repositories. Do not import history or enable automatic knowledge writes.
+Learning skips general chats, setup and projects that opt out. Keep private preferences in an explicitly selected local file outside repositories. Do not import history or enable automatic knowledge writes.
